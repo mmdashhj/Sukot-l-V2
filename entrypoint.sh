@@ -15,7 +15,7 @@ if [ "$RPORT" -eq 8000 ] || [ "$RPORT" -eq 8099 ] || [ "$RPORT" -eq 8100 ] || [ 
 export PORT=8080   # nginx always listens on 8080, and also on the platform $PORT (Render/Koyeb/Northflank/Fly) via EXTRA below
 export JINX_RPORT="$RPORT"
 export JINX_DATA="$DATA" JINX_RUN="$RUN" JINX_MODE="$MODE"
-echo "[sukot] mode: $MODE | region: ${RAILWAY_REPLICA_REGION:-${FLY_REGION:-${RENDER_REGION:-unknown}}} | domain: ${PUBLIC_DOMAIN:-${RAILWAY_PUBLIC_DOMAIN:-${RENDER_EXTERNAL_HOSTNAME:-${KOYEB_PUBLIC_DOMAIN:-not set yet}}}}"
+echo "[MMD] mode: $MODE | region: ${RAILWAY_REPLICA_REGION:-${FLY_REGION:-${RENDER_REGION:-unknown}}} | domain: ${PUBLIC_DOMAIN:-${RAILWAY_PUBLIC_DOMAIN:-${RENDER_EXTERNAL_HOSTNAME:-${KOYEB_PUBLIC_DOMAIN:-not set yet}}}}"
 
 # owner admin/admin is written by bootstrap.py on FIRST boot only
 unset SUDO_USERNAME SUDO_PASSWORD
@@ -52,7 +52,7 @@ supervise() {   # supervise <name> <command...>
     "$@" &
     echo $! > "$RUN/$name.pid"
     wait $!
-    echo "[sukot] $name stopped, starting again in 3s"
+    echo "[MMD] $name stopped, starting again in 3s"
     sleep 3
   done
 }
@@ -70,7 +70,7 @@ run_guard() { cd /code && exec python guard.py 2>&1; }
 # nginx first: Railway's health check and the "getting ready" page on the domain answer within seconds
 supervise nginx run_nginx &
 if [ "$MODE" != "node" ]; then
-  ( cd /code && python -m alembic upgrade head 2>&1 ) || echo "[sukot] migration warning, panel will retry"
+  ( cd /code && python -m alembic upgrade head 2>&1 ) || echo "[MMD] migration warning, panel will retry"
 fi
 supervise node  run_node  &
 if [ "$MODE" = "node" ]; then
@@ -85,9 +85,9 @@ supervise guard run_guard &   # guard bots + /jx-status
 #      or the whole service does not answer for ~3 minutes ----
 sleep 120; fails=0
 while true; do
-  if [ -f "$RUN/fatal" ]; then echo "[sukot] guard asked for a full restart ($(cat $RUN/fatal))"; break; fi
+  if [ -f "$RUN/fatal" ]; then echo "[MMD] guard asked for a full restart ($(cat $RUN/fatal))"; break; fi
   if /usr/local/bin/jinx-healthcheck; then fails=0; else fails=$((fails+1)); fi
-  if [ "$fails" -ge 6 ]; then echo "[sukot] watchdog: service not answering, restarting"; break; fi
+  if [ "$fails" -ge 6 ]; then echo "[MMD] watchdog: service not answering, restarting"; break; fi
   sleep 30
 done
 touch "$RUN/fatal"

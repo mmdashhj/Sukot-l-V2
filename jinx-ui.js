@@ -1,14 +1,13 @@
-/* PasarGuard dashboard add-on (Sukot build)
+/* PasarGuard dashboard add-on (MMD build)
    Looks and behaves like a built-in part of the panel: uses only the panel's own theme tokens,
    follows light/dark, the selected accent color and the panel language.
    1) Sidebar shows only: Dashboard, Users, API Keys, Templates, Bulk Actions, Settings, Support
       (+ Admins for the owner only, to create resellers).
    2) Owner tools inside the panel's own menu (desktop and the mobile menu):
-      "Clean IPs" (multi-IP add + Sukot Top-50 preset) and "Change password". They also live on a
+      "Clean IPs" (multi-IP add + MMD Top-50 preset) and "Change password". They also live on a
       floating quick button, so they are always reachable. The pages sit outside the panel's React
       tree, so the panel can re-render freely without wiping what you type, and panel hotkeys never
       swallow your keys.
-   3) Sidebar footer: Telegram channel as a normal menu item.
    4) Floating corner buttons: Clean IPs + color themes (رنگ‌بندی). */
 (function () {
   "use strict";
@@ -118,12 +117,12 @@
       g2: "از Settings، بخش Region رو روی لوکیشن دلخواه بذار.",
       g3: "توی Variables بذار: ", g4: "از Networking یه دامنه روی پورت 8080 و یه TCP Proxy روی پورت 62050 بساز.",
       g5: "حدود یه دقیقه بعد لوکیشن اینجا نشون داده میشه و کانفیگ‌هاش به اشتراک کاربرها اضافه میشه.",
-      channel: "کانال تلگرام", grp: "مدیریت پیشرفته", pOwner: "امنیت مالک", pPass: "تغییر رمز", dPass: "رمز ورود مالک پنل رو مستقیم عوض کن. رمز قوی بذار و جایی امن نگهش دار.", pLoc: "لوکیشن‌ها", pIp: "آی‌پی‌ها",
+      grp: "مدیریت پیشرفته", pOwner: "امنیت مالک", pPass: "تغییر رمز", dPass: "رمز ورود مالک پنل رو مستقیم عوض کن. رمز قوی بذار و جایی امن نگهش دار.", pLoc: "لوکیشن‌ها", pIp: "آی‌پی‌ها",
       dOwner: "کلید موقت ورود، تغییر مستقیم رمز مالک و فعالیت‌های اخیر.", dLoc: "سرورهای لوکیشن‌های دیگه رو به همین پنل وصل کن.", dIp: "آی‌پی بده؛ هر کدوم با یک اتصال واقعی کانفیگ تست میشه، کشورش خودکار پیدا میشه و فقط سالم‌ها روی کانفیگ‌ها میرن.",
       tIp: "آی‌پی تمیز", ipD: "یک یا چند آی‌پی بنویس یا فایل بده. سرور هر آی‌پی رو با دست‌دادن واقعی کانفیگ تست می‌کنه، کشور و شهرش رو پیدا می‌کنه و سالم‌ها رو با اسم همون کشور روی کانفیگ‌ها می‌ذاره. اگه توی اون کشور لوکیشن داشته باشی، کانفیگ‌ها از همون لوکیشن میان.",
       ipUp: "آپلود فایل", ipTest: "تست و ذخیره", ipPh: "هر خط یه آی‌پی، آی‌پی:پورت یا رنج CIDR", ipTesting: "در حال تست", ipOk: " سالم", ipNone: "هیچ آی‌پی‌ای به این پنل نرسید.",
       ipSaved: "لیست آی‌پی ذخیره شد", ipApplied: "روی کانفیگ‌ها اعمال شد", ipS1: "آی‌پی فعال", ipS2: "کشور", ipS3: "بهترین پینگ", ipS4: "آخرین بررسی", phTest: "تست اتصال و کانفیگ", phGeo: "پیدا کردن کشور آی‌پی‌ها", phLoc: "وصل کردن به لوکیشن همون کشور", ipLive: "سریع‌ترین‌ها تا الان", ipOkN: " سالم", ipBadN: " رد شده", wTcp: "به سرور نرسید", wTls: "گواهی نامعتبر", wHttp: "مال این سرویس نیست", wWs: "کانفیگ جواب نداد", ipBadT: "آی‌پی‌های رد شده", ipList: "آی‌پی‌های روی کانفیگ‌ها", ipRetest: "بررسی دوباره", ipRetOk: "همه دوباره بررسی شدن", ipRm: "حذف", ipVia: "لوکیشن ", ipMain: "سرور اصلی", ipPrev: "اسم کانفیگ‌ها: ", ipAuto: "آی‌پی‌های روی کانفیگ هر ۱۰ دقیقه خودکار بررسی میشن و اگه یکی خراب بشه، بعدی جاش میاد.", ipUse: "روی کانفیگ", ipSpare: "ذخیره", ms: " ms", ipGroup: "گروه", ipGroupD: "خودکار ساخته شد. به هر کاربری این گروه رو بدی، کانفیگ‌های آی‌پی هم می‌گیره. قالب‌های ◈ Phantom هم آماده‌ان.", ipPer: "آی‌پی برای هر کانفیگ", ipShare: "برای همه‌ی کاربرها فعال باشه", ipClear: "حذف لیست", ipEmpty: "هنوز لیستی ذخیره نشده.", ipCount: " آی‌پی فعال",
-      ipBest: "۵۰ آی‌پی برتر سوکوت", ipBestD: "لیست آماده‌ی ۵۰ آی‌پی تست‌شده — ۲۰ تا از لبه‌ی Railway (مخصوص همین پنل) و ۳۰ تا از لبه‌ی کلودفلر (برای دامنه‌ی پشت کلودفلر). پنل هرکدوم رو با اتصال واقعی چک می‌کنه و فقط سالم‌ها روی کانفیگ‌ها میرن.", ipPaste: "از کلیپ‌بورد", ipValid: "آی‌پی معتبر", theme: "رنگ‌بندی پنل", thDef: "پیش‌فرض پنل", th1: "آبی یخی سوکوت", th2: "زمرد", th3: "بنفش کهکشانی", th4: "رز", th5: "غروب طلایی", th6: "اقیانوس"
+      ipBest: "۵۰ آی‌پی برتر MMD", ipBestD: "لیست آماده‌ی ۵۰ آی‌پی تست‌شده — ۲۰ تا از لبه‌ی Railway (مخصوص همین پنل) و ۳۰ تا از لبه‌ی کلودفلر (برای دامنه‌ی پشت کلودفلر). پنل هرکدوم رو با اتصال واقعی چک می‌کنه و فقط سالم‌ها روی کانفیگ‌ها میرن.", ipPaste: "از کلیپ‌بورد", ipValid: "آی‌پی معتبر", theme: "رنگ‌بندی پنل", thDef: "پیش‌فرض پنل", th1: "آبی یخی MMD", th2: "زمرد", th3: "بنفش کهکشانی", th4: "رز", th5: "غروب طلایی", th6: "اقیانوس"
     },
     en: {
       title: "Owner access", desc: "Change the owner password with a one-time key or directly, and manage locations.",
@@ -146,16 +145,16 @@
       g2: "In Settings, set Region to the location you want.",
       g3: "In Variables set: ", g4: "In Networking, generate a domain on port 8080 and a TCP Proxy on port 62050.",
       g5: "About a minute later the location shows up here and its configs are added to every subscription.",
-      channel: "Telegram channel", grp: "Advanced", pOwner: "Owner security", pPass: "Change password", dPass: "Change the panel owner password directly. Use a strong one and keep it safe.", pLoc: "Locations", pIp: "Clean IPs",
+grp: "Advanced", pOwner: "Owner security", pPass: "Change password", dPass: "Change the panel owner password directly. Use a strong one and keep it safe.", pLoc: "Locations", pIp: "Clean IPs",
       dOwner: "Temporary login key, direct owner password change and recent activity.", dLoc: "Connect servers in other regions to this panel.", dIp: "Add IPs; each one is tested with a real config handshake, its country is found automatically and only working ones go on the configs.",
       tIp: "Clean IP", ipD: "Type one or more IPs or upload a file. The server tests each IP with a real config handshake, finds its country and city, and puts the working ones on the configs under that country's name. If you have a location in that country, the configs come from that location.",
       ipUp: "Upload file", ipTest: "Test and save", ipPh: "One IP per line, ip:port or CIDR", ipTesting: "Testing", ipOk: " working", ipNone: "None of these IPs reach this panel.",
       ipSaved: "IP list saved", ipApplied: "Applied to the configs", ipS1: "Active IPs", ipS2: "Countries", ipS3: "Best ping", ipS4: "Last check", phTest: "Testing connection and config", phGeo: "Finding each IP's country", phLoc: "Linking to the location in that country", ipLive: "Fastest so far", ipOkN: " working", ipBadN: " failed", wTcp: "Unreachable", wTls: "Bad certificate", wHttp: "Not this service", wWs: "Config did not answer", ipBadT: "Failed IPs", ipList: "IPs on the configs", ipRetest: "Check again", ipRetOk: "All checked again", ipRm: "Remove", ipVia: "Location ", ipMain: "Main server", ipPrev: "Config names: ", ipAuto: "IPs on the configs are checked every 10 minutes; a dead one is replaced by the next best automatically.", ipUse: "On configs", ipSpare: "Spare", ms: " ms", ipGroup: "Group", ipGroupD: "was created automatically. Give it to any user and they get the clean IP configs too. ◈ Phantom templates are ready.", ipPer: "IPs per config", ipShare: "Enable for all users", ipClear: "Remove list", ipEmpty: "No list saved yet.", ipCount: " active IPs",
-      ipBest: "Sukot Top-50 IPs", ipBestD: "A ready list of 50 latency-tested IPs — 20 from the Railway edge (this panel) and 30 from Cloudflare's edge (for CDN-fronted domains). The panel live-tests each one with a real handshake and only working IPs go on the configs.", ipPaste: "Paste", ipValid: "valid IPs", theme: "Panel theme", thDef: "Panel default", th1: "Sukot Ice", th2: "Emerald", th3: "Galaxy Violet", th4: "Rose", th5: "Golden Sunset", th6: "Ocean"
+      ipBest: "MMD Top-50 IPs", ipBestD: "A ready list of 50 latency-tested IPs — 20 from the Railway edge (this panel) and 30 from Cloudflare's edge (for CDN-fronted domains). The panel live-tests each one with a real handshake and only working IPs go on the configs.", ipPaste: "Paste", ipValid: "valid IPs", theme: "Panel theme", thDef: "Panel default", th1: "MMD Ice", th2: "Emerald", th3: "Galaxy Violet", th4: "Rose", th5: "Golden Sunset", th6: "Ocean"
     }
   };
   var IPJ = null;   /* running clean IP test: survives a language rebuild of the page */
-  /* ---------- Sukot Top-50: 20 Railway anycast-edge IPs (work out-of-the-box with this panel's SNI)
+  /* ---------- MMD Top-50: 20 Railway anycast-edge IPs (work out-of-the-box with this panel's SNI)
      + 30 fastest Cloudflare edge IPs (for CDN-fronted custom domains). Every IP was probe-tested
      with a full TLS handshake and the list is sorted by latency; the panel live-tests each one
      again from the server before anything is applied. ---------- */
@@ -586,7 +585,7 @@
       if (!m || !m.count) { igp.style.display = "none"; ipl2.appendChild(el("div", "em", T("ipEmpty"))); ic2.style.display = irt.style.display = "none"; ipm.textContent = ""; return; }
       if (m.share != null) ish.checked = !!m.share;
       if (m.per) ipr2.value = String(m.per);
-      igp.style.display = "flex"; q(".ign").textContent = T("ipGroup") + " ◈ Sukot Phantom"; q(".igd").textContent = " " + T("ipGroupD");
+      igp.style.display = "flex"; q(".ign").textContent = T("ipGroup") + " ◈ MMD Phantom"; q(".igd").textContent = " " + T("ipGroupD");
       var per = m.per || 2;
       m.ips.forEach(function (x, i) { ipl2.appendChild(ipRow(x, { rm: true, spare: i >= per, state: i < per ? T("ipUse") + " · IP" + num(i + 1) : T("ipSpare") })); });
       var x0 = m.ips[0], smp = (IPX.sample || "Pro"), ttl = IPX.title || "";
@@ -635,7 +634,7 @@
       if (ic2.dataset.c !== "1") { ic2.dataset.c = "1"; flash(T("rmAsk")); setTimeout(function () { ic2.dataset.c = ""; }, 2500); return; }
       call("/jinx/ip/clear", {}, ic2, function (r) { ipRender(r.mine); });
     };
-    /* quick actions: Sukot Top-50 preset, clipboard paste and a live valid-IP counter */
+    /* quick actions: MMD Top-50 preset, clipboard paste and a live valid-IP counter */
     function countValid() {
       var toks = String(ipt.value || "").split(/[\n,;\s]+/), n = 0;
       var v4 = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}(:\d{2,5})?(\/\d{1,2})?$/;
@@ -823,25 +822,14 @@
     render(); place(); dimNative(true);
   }
 
-  /* ---------- sidebar: Telegram channel, as a normal menu item ---------- */
-  var CHANNEL = "https://t.me/SUKOT1344";
-  function channelItem() {
-    var foot = document.querySelector('[data-sidebar="footer"]');
-    var old = document.getElementById("pg-ch");
-    if (old && old.dataset.lang === lang()) return;
-    if (old) old.remove();
-    if (!foot) return;
-    if (!document.getElementById("pg-ch-css")) {
-      var st = document.createElement("style"); st.id = "pg-ch-css";
-      st.textContent = "#pg-ch{display:flex;align-items:center;gap:8px;height:32px;margin:0 0 4px;padding:0 8px;border-radius:calc(var(--radius) - 2px);color:hsl(var(--sidebar-foreground, var(--foreground)));text-decoration:none;font-size:14px;transition:background .15s}" +
-        "#pg-ch:hover{background:hsl(var(--sidebar-accent, var(--accent)));color:hsl(var(--sidebar-accent-foreground, var(--accent-foreground)))}" +
-        "#pg-ch svg{width:16px;height:16px;flex-shrink:0}#pg-ch span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}" +
-        "[data-state=collapsed] #pg-ch{justify-content:center;padding:0}[data-state=collapsed] #pg-ch span{display:none}";
-      document.head.appendChild(st);
-    }
-    var a = document.createElement("a"); a.id = "pg-ch"; a.dataset.lang = lang(); a.href = CHANNEL; a.target = "_blank"; a.rel = "noopener noreferrer";
-    a.innerHTML = I.send + '<span>' + T("channel") + '</span>';
-    foot.insertBefore(a, foot.firstChild);
+  /* Remove external social/repository links from the dashboard without touching app downloads. */
+  var SOCIAL_SCAN = 0;
+  function removeSocialLinks() {
+    var now = Date.now(); if (now - SOCIAL_SCAN < 1000) return; SOCIAL_SCAN = now;
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var href = (a.getAttribute("href") || "").toLowerCase();
+      if (href.indexOf("t.me/") !== -1 || href.indexOf("telegram.me/") !== -1 || href.indexOf("github.com/") !== -1) a.remove();
+    });
   }
 
   /* ---------- cosmetic skin + login brand chip: appearance only, never touches panel logic ---------- */
@@ -858,8 +846,8 @@
     document.documentElement.classList.toggle("jx-login", !logged && !!pw);
     if (!logged && pw && !el) {
       el = document.createElement("div"); el.id = "jx-brand";
-      var ic = document.createElement("i"); ic.textContent = "S";
-      var tx = document.createElement("b"); tx.textContent = "SUKOT";
+      var ic = document.createElement("i"); ic.textContent = "M";
+      var tx = document.createElement("b"); tx.textContent = "MMD";
       el.appendChild(ic); el.appendChild(tx);
       document.body.appendChild(el);
     } else if ((logged || !pw) && el) el.remove();
@@ -957,8 +945,8 @@
   var queued = false;
   function tick() {
     try { sweep(); } catch (e) { /* never break the panel */ }
+    try { removeSocialLinks(); } catch (e) {}
     try { pages(); } catch (e) {}
-    try { channelItem(); } catch (e) {}
     try { skin(); } catch (e) {}
     try { applyTheme(themeId()); } catch (e) {}
     try { themeUI(); } catch (e) {}

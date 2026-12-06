@@ -1,4 +1,4 @@
-"""Sukot location mode (JINX_MODE=node): this Railway service becomes an extra location of your panel.
+"""MMD location mode (JINX_MODE=node): this Railway service becomes an extra location of your panel.
 setup -> unpack JINX_CODE (from the panel: API Keys > Locations) and write the node files + nginx config
 join  -> check in with the panel every minute, so the panel adds this location to every subscription."""
 import base64, json, os, sys, time, urllib.error, urllib.request

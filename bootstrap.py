@@ -1,4 +1,4 @@
-"""Sukot bootstrap: zero-touch setup for PasarGuard on Railway. Idempotent: safe on every boot.
+"""MMD bootstrap: zero-touch setup for PasarGuard on Railway. Idempotent: safe on every boot.
 v6.3: works in every Railway region (domain is learned live, never skipped) + multi-location
 (extra Railway services in other regions join this panel as nodes with one code)."""
 import base64, hashlib, hmac, json, os, re, secrets, sys, time, urllib.error, urllib.parse, urllib.request
@@ -9,11 +9,11 @@ DATA = os.getenv("JINX_DATA", "/var/lib/pasarguard")
 RUN = os.getenv("JINX_RUN", "/run/jinx")
 USER, PASS = "admin", "admin"          # first-boot login; change it later in the panel or with the owner key
 RESELLER_USER, RESELLER_PASS, RESELLER_GB = "reseller", "reseller", 50
-CORE_NAME, NODE_NAME = "Sukot-Core", "Sukot-Core"
+CORE_NAME, NODE_NAME = "MMD-Core", "MMD-Core"
 # group names (old names are renamed in place, users and templates stay attached)
-PRO_GROUP, STD_GROUP, IP_GROUP = "♛ Sukot Royal", "◆ Sukot Prime", "◈ Sukot Phantom"
-OLD_NAMES = {"pro": ("جینکس پرو", "♛ JinX Royal"), "std": ("𝗝𝗶𝗻𝗫", "jinx-all", "◆ JinX Prime"), "ip": ("◈ JinX Phantom",)}
-TITLE = (os.getenv("CONFIG_TITLE") or "سوکوت | 𝐒𝐮𝐩𝐞𝐫 𝐒𝐮𝐤𝐨𝐭").strip()   # shown after every config name
+PRO_GROUP, STD_GROUP, IP_GROUP = "♛ MMD Royal", "◆ MMD Prime", "◈ MMD Phantom"
+OLD_NAMES = {"pro": ("♛ Sukot Royal", "جینکس پرو", "♛ JinX Royal"), "std": ("◆ Sukot Prime", "𝗝𝗶𝗻𝗫", "jinx-all", "◆ JinX Prime"), "ip": ("◈ Sukot Phantom", "◈ JinX Phantom")}
+TITLE = (os.getenv("CONFIG_TITLE") or "MMD | 𝐒𝐮𝐩𝐞𝐫 MMD").strip()   # shown after every config name
 GB = 1024 ** 3
 DAY = 86400
 
@@ -347,7 +347,7 @@ CORE_CONFIG = {
 def ensure_core():
     cores = as_list(must("GET", "/api/cores"), "cores")
     for c in cores:
-        if c.get("name") in (CORE_NAME, "jinx-core", "JinX-Core"):
+        if c.get("name") in (CORE_NAME, "Sukot-Core", "jinx-core", "JinX-Core"):
             if c.get("name") == CORE_NAME and c.get("config") == CORE_CONFIG:
                 log("core ok (unchanged)", c["id"]); return c["id"]
             body = {"name": CORE_NAME, "config": CORE_CONFIG, "exclude_inbound_tags": [], "fallbacks_inbound_tags": []}
@@ -375,7 +375,7 @@ def _upsert_node(name, body, aliases=()):
     must("POST", "/api/node", body); return "created"
 
 def ensure_node(core_id):
-    log("node", _upsert_node(NODE_NAME, _node_body(NODE_NAME, "127.0.0.1", 62050, core_id), ("jinx-local", "JinX-Core")))
+    log("node", _upsert_node(NODE_NAME, _node_body(NODE_NAME, "127.0.0.1", 62050, core_id), ("Sukot-Core", "jinx-local", "JinX-Core")))
 
 def clean_ip_on():
     try:
@@ -442,7 +442,7 @@ def node_code():
                "paths": json.load(open(f"{DATA}/paths.json"))}
     return "JX1." + base64.urlsafe_b64encode(json.dumps(payload, separators=(",", ":")).encode()).decode().rstrip("=")
 
-def node_name(nid, prefix="Sukot-Loc-"):
+def node_name(nid, prefix="MMD-Loc-"):
     return prefix + hashlib.sha1(nid.encode()).hexdigest()[:6]
 
 def ensure_locations():
@@ -451,7 +451,7 @@ def ensure_locations():
     for nid, n in locs.items():
         if now - n.get("last", 0) > STALE: continue
         try:
-            st = _upsert_node(node_name(nid), _node_body(node_name(nid), n["tcp_host"], n["tcp_port"], CORE_ID), (node_name(nid, "JinX-Loc-"),))
+            st = _upsert_node(node_name(nid), _node_body(node_name(nid), n["tcp_host"], n["tcp_port"], CORE_ID), (node_name(nid, "Sukot-Loc-"), node_name(nid, "JinX-Loc-")))
             if st != "ok": log(f"location {n.get('flag','')} {n.get('loc','')} node {st}")
         except Exception as e: log("location node:", e)
 
@@ -690,7 +690,7 @@ def heal_node(state):
     if code != 200: return
     for n in as_list(res, "nodes"):
         name = n.get("name") or ""
-        if name != NODE_NAME and not (name.startswith("Sukot-Loc-") or name.startswith("JinX-Loc-")): continue
+        if name != NODE_NAME and not (name.startswith(("MMD-Loc-", "Sukot-Loc-", "JinX-Loc-"))): continue
         st = str(n.get("status") or "")
         if st in ("connected", "disabled"):
             state[name] = 0; continue

@@ -1,4 +1,4 @@
-"""Sukot clean IP: configs that connect to a chosen edge IP instead of the domain.
+"""MMD clean IP: configs that connect to a chosen edge IP instead of the domain.
 - Anyone with a subscription link can upload IP files on their own subscription page (personal list).
 - The owner can upload a list for everyone (API Keys > Owner access > Clean IP).
 - Every IP is really tested from the server: TLS with SNI = panel domain + GET /healthz must reach THIS service.
@@ -15,7 +15,7 @@ DIR = f"{DATA}/cleanip"
 BASE = "http://127.0.0.1:8000"
 SUB_PATH = (os.getenv("SUBSCRIPTION_PATH") or "sub").strip("/")
 MAX_CANDIDATES = 1500      # tested per upload
-MAX_KEEP = 60              # working IPs kept per list (Sukot Top-50 preset needs the room)
+MAX_KEEP = 60              # working IPs kept per list (MMD Top-50 preset needs the room)
 PORTS = (443, 2053, 2083, 2087, 2096, 8443)
 WORKERS = 48
 TIMEOUT = 3.0
@@ -552,8 +552,8 @@ def build_sub(token, ua=""):
         out = links
     keep = {k: v for k, v in hdr.items() if k.lower() in ("subscription-userinfo", "profile-update-interval", "profile-title",
                                                           "support-url", "profile-web-page-url", "announce")}
-    if "profile-title" not in {k.lower() for k in keep}: keep["profile-title"] = "base64:" + base64.b64encode("Sukot · IP".encode()).decode()
+    if "profile-title" not in {k.lower() for k in keep}: keep["profile-title"] = "base64:" + base64.b64encode("MMD · IP".encode()).decode()
     keep["Content-Type"] = "text/plain; charset=utf-8"
     keep["Cache-Control"] = "no-store"
-    keep["Content-Disposition"] = 'attachment; filename="sukot-ip"'
+    keep["Content-Disposition"] = 'attachment; filename="MMD-ip"'
     return 200, keep, base64.b64encode("\n".join(out).encode())

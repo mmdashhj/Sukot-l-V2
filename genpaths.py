@@ -1,4 +1,4 @@
-"""Sukot: per-install secret paths.
+"""MMD: per-install secret paths.
 Every fork / every deploy gets its own random config paths on first boot (saved on the volume),
 so no two panels share the same paths. Old installs keep their paths so existing configs never break.
 Location services (JINX_MODE=node) get the panel's paths from JINX_CODE, so the same configs work there too."""
@@ -10,7 +10,7 @@ OUT_INC = f"{DATA}/inbounds.inc"
 # tag -> (local port, path prefix)
 SLOTS = {"JX-VLESS-WS-1": (10001, "/ws/"), "JX-VLESS-WS-2": (10002, "/stream/"),
          "JX-TROJAN-WS": (10003, "/live/"), "JX-VMESS-WS": (10004, "/gw/"), "JX-VLESS-HU": (10005, "/cdn/"),
-         # clean IP twins (group "◈ Sukot Phantom"): same configs, reached through a clean IP
+         # clean IP twins (group "◈ MMD Phantom"): same configs, reached through a clean IP
          "JX-VLESS-WS-1-IP": (10011, "/edge/"), "JX-VLESS-WS-2-IP": (10012, "/flow/"),
          "JX-TROJAN-WS-IP": (10013, "/pulse/"), "JX-VMESS-WS-IP": (10014, "/node/"), "JX-VLESS-HU-IP": (10015, "/up/")}
 BASE_TAGS = ("JX-VLESS-WS-1", "JX-VLESS-WS-2", "JX-TROJAN-WS", "JX-VMESS-WS", "JX-VLESS-HU")

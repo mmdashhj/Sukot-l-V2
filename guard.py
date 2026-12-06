@@ -1,4 +1,4 @@
-"""Sukot guard: watcher bots that fix each part on its own (no full restart) + /jx-status.
+"""MMD guard: watcher bots that fix each part on its own (no full restart) + /jx-status.
 Panel mode bots: nginx, panel, core (node), configs (5 xray ports), tunnel (real WebSocket handshake through nginx),
 bootstrap (auto-setup service), ram, database (check + backup). Location mode: nginx, core, configs, tunnel, ram.
 Speed settings are never touched."""

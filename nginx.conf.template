@@ -74,7 +74,7 @@ http {
       client_max_body_size 1m;
     }
 
-    # ---- Sukot dashboard skin + menu filter + owner key ----
+    # ---- MMD dashboard skin + menu filter + owner key ----
     location = /jinx-ui.js { alias /etc/nginx/jinx-ui.js; default_type application/javascript; add_header Cache-Control "no-cache"; }
     location /dashboard {
       proxy_pass http://panel;
@@ -88,14 +88,6 @@ http {
       sub_filter_types text/html application/javascript text/javascript;
       sub_filter_once off;
       sub_filter '</head>' '<script src="/jinx-ui.js" defer></script></head>';
-      # PasarGuard's own Telegram links -> the owner's channel (cosmetic rewrite of the dashboard
-      # assets only; API JSON is never filtered because application/json is not in sub_filter_types)
-      sub_filter 't.me/Pasar_Guard' 't.me/SUKOT1344';
-      sub_filter 't.me/PasarGuardGP' 't.me/SUKOT1344';
-      sub_filter 't.me/PasarGuard' 't.me/SUKOT1344';
-      sub_filter 't.me/pasarguard' 't.me/SUKOT1344';
-      sub_filter '@Pasar_Guard' '@SUKOT1344';
-      sub_filter '@PasarGuardGP' '@SUKOT1344';
       access_log /run/jinx/host.log jxhost if=$jx_learn;
     }
 

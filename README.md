@@ -1,14 +1,12 @@
 <div align="center">
 
-<img src="sukot-hero.svg" width="100%" alt="Sukot">
+<img src="MMD-hero.svg" width="100%" alt="MMD">
 
 <br>
 
-<img src="sukot-typing.svg" width="100%" alt="سوکوت">
+<img src="MMD-typing.svg" width="100%" alt="MMD">
 
 <p>
-<a href="https://t.me/SUKOT1344"><img src="https://img.shields.io/badge/Telegram-@SUKOT1344-2AABEE?style=for-the-badge&logo=telegram&logoColor=white&labelColor=070b16" alt="Telegram"></a>
-<a href="https://github.com/PasarGuard/panel"><img src="https://img.shields.io/badge/Based_on-PasarGuard-67e8f9?style=for-the-badge&labelColor=070b16" alt="PasarGuard"></a>
 <a href="https://railway.com"><img src="https://img.shields.io/badge/Deploy-Railway-ffffff?style=for-the-badge&logo=railway&logoColor=white&labelColor=070b16&color=0c1530" alt="Railway"></a>
 <img src="https://img.shields.io/badge/Core-Xray-67e8f9?style=for-the-badge&labelColor=070b16" alt="Xray">
 <img src="https://img.shields.io/badge/Version-7.1-a78bfa?style=for-the-badge&labelColor=070b16" alt="Version">
@@ -24,18 +22,18 @@
 
 ### پنل پاسارگارد، روی Railway، بدون یک خط ترمینال
 
-**سوکوت | 𝐒𝐮𝐩𝐞𝐫 𝐒𝐮𝐤𝐨𝐭** فقط یک پنل نیست. یک سرویس کامله که خودش نصب میشه، خودش تنظیم میشه، خودش مراقب خودشه<br>
+**MMD | 𝐒𝐮𝐩𝐞𝐫 MMD** فقط یک پنل نیست. یک سرویس کامله که خودش نصب میشه، خودش تنظیم میشه، خودش مراقب خودشه<br>
 و وقتی چیزی خراب بشه، قبل از اینکه کسی بفهمه، خودش درستش می‌کنه.
 
 <br>
 
-[**شروع نصب**](#install) &nbsp;·&nbsp; [**ویژگی‌ها**](#features) &nbsp;·&nbsp; [**کانفیگ‌ها**](#configs) &nbsp;·&nbsp; [**ربات‌های نگهبان**](#guard) &nbsp;·&nbsp; [**سؤال‌ها**](#faq) &nbsp;·&nbsp; [**کانال تلگرام**](https://t.me/SUKOT1344)
+[**شروع نصب**](#install) &nbsp;·&nbsp; [**ویژگی‌ها**](#features) &nbsp;·&nbsp; [**کانفیگ‌ها**](#configs) &nbsp;·&nbsp; [**ربات‌های نگهبان**](#guard) &nbsp;·&nbsp; [**سؤال‌ها**](#faq)
 
 </div>
 
 <br>
 
-<img src="sukot-stats.svg" width="100%" alt="آمار">
+<img src="MMD-stats.svg" width="100%" alt="آمار">
 
 <br>
 
@@ -47,7 +45,6 @@
 
 </div>
 
-<img src="sukot-showcase.webp" width="100%" alt="پنل، صفحه‌ی آماده شدن و صفحه‌ی اشتراک سوکوت">
 
 <table>
 <tr>
@@ -57,13 +54,13 @@
 </tr>
 </table>
 
-<img src="sukot-line.svg" width="100%" alt="">
+<img src="MMD-line.svg" width="100%" alt="">
 
 <a name="why"></a>
 
-## چرا سوکوت؟
+## چرا MMD؟
 
-> بقیه یک پنل بهت میدن و میگن «بقیه‌ش با خودت». سوکوت از لحظه‌ی دیپلوی تا روزی که هزار کاربر داری، کنارته.
+> بقیه یک پنل بهت میدن و میگن «بقیه‌ش با خودت». MMD از لحظه‌ی دیپلوی تا روزی که هزار کاربر داری، کنارته.
 
 <table>
 <tr>
@@ -112,9 +109,9 @@
 
 <br>
 
-### سوکوت در برابر نصب معمولی
+### MMD در برابر نصب معمولی
 
-| | نصب معمولی | **سوکوت** |
+| | نصب معمولی | **MMD** |
 | :-- | :--: | :--: |
 | نیاز به سرور و ترمینال | دارد | **ندارد** |
 | زمان راه‌اندازی | چند ساعت | **حدود ۵ دقیقه** |
@@ -126,27 +123,27 @@
 | صفحه‌ی 502 موقع روشن شدن | خطای خام | **صفحه‌ی «در حال آماده شدن»** |
 | چند لوکیشن روی یک پنل | پیچیده | **با یک کد اتصال** |
 
-<img src="sukot-line.svg" width="100%" alt="">
+<img src="MMD-line.svg" width="100%" alt="">
 
 <a name="deploy"></a>
 
 ## از دیپلوی تا پنل آماده، بدون دست زدن به کیبورد
 
-<img src="sukot-boot.svg" width="100%" alt="مراحل راه‌اندازی خودکار">
+<img src="MMD-boot.svg" width="100%" alt="مراحل راه‌اندازی خودکار">
 
-همین که Railway دیپلوی رو شروع کنه، سوکوت خودش همه‌ی مراحل رو پشت سر هم انجام میده. تو فقط دامنه رو باز می‌کنی و درصد پیشرفت رو می‌بینی. وقتی به ۱۰۰ رسید، خودش می‌برتت داخل پنل.
+همین که Railway دیپلوی رو شروع کنه، MMD خودش همه‌ی مراحل رو پشت سر هم انجام میده. تو فقط دامنه رو باز می‌کنی و درصد پیشرفت رو می‌بینی. وقتی به ۱۰۰ رسید، خودش می‌برتت داخل پنل.
 
-<img src="sukot-line.svg" width="100%" alt="">
+<img src="MMD-line.svg" width="100%" alt="">
 
 <a name="flow"></a>
 
 ## مسیر یک اتصال
 
-<img src="sukot-flow.svg" width="100%" alt="مسیر اتصال">
+<img src="MMD-flow.svg" width="100%" alt="مسیر اتصال">
 
 همه‌چیز توی **یک سرویس Railway** اجرا میشه: پنل پاسارگارد، هسته‌ی Xray و nginx. اتصال کاربر از لبه‌ی TLS ریل‌وی روی پورت 443 وارد میشه، nginx بدون بافر و بدون مکث ردش می‌کنه، و هسته‌ی Xray با کمترین تأخیر بیرونش می‌فرسته.
 
-<img src="sukot-line.svg" width="100%" alt="">
+<img src="MMD-line.svg" width="100%" alt="">
 
 <a name="features"></a>
 
@@ -171,7 +168,7 @@
 
 <br>
 
-- ساخت خودکار **هسته‌ی Sukot-Core** و **نود داخلی**
+- ساخت خودکار **هسته‌ی MMD-Core** و **نود داخلی**
 - **۵ کانفیگ اصلی** و **۳ کانفیگ Shield** روی دامنه‌ی Railway، پورت 443 و TLS
 - **۳ گروه** و قالب‌های آماده‌ی کاربر از ۱۰ تا ۲۰۰ گیگ و نامحدود
 - تنظیم خودکار **لینک اشتراک** و عنوان پروفایل
@@ -201,13 +198,13 @@
 <br>
 
 - همون پنل پاسارگارد با **تم، رنگ‌ها و زبان‌های خودش**
-- **۷ رنگ‌بندی آماده:** با دکمه‌ی شناور پایین صفحه، پنل و صفحه‌ی ورود در یک کلیک عوض میشه (آبی یخی سوکوت، زمرد، بنفش کهکشانی، رز، غروب طلایی، اقیانوس) و انتخابت ذخیره می‌مونه
+- **۷ رنگ‌بندی آماده:** با دکمه‌ی شناور پایین صفحه، پنل و صفحه‌ی ورود در یک کلیک عوض میشه (آبی یخی MMD، زمرد، بنفش کهکشانی، رز، غروب طلایی، اقیانوس) و انتخابت ذخیره می‌مونه
 - منوی ساده‌شده با فقط بخش‌های لازم
 - **تغییر رمز** با چک‌لیست زنده، سنجش قدرت رمز و ساخت رمز قوی
 - **آی‌پی‌های تمیز هوشمند**: تست واقعی کانفیگ، تشخیص خودکار کشور و اعمال روی کانفیگ‌ها
-- **۵۰ آی‌پی برتر سوکوت** با یک کلیک: ۲۰ آی‌پی لبه‌ی Railway (مخصوص همین پنل) + ۳۰ آی‌پی سریع لبه‌ی کلودفلر — همه با دست‌دادن واقعی TLS تست شدن و پنل موقع اعمال، هرکدوم رو دوباره زنده چک می‌کنه
+- **۵۰ آی‌پی برتر MMD** با یک کلیک: ۲۰ آی‌پی لبه‌ی Railway (مخصوص همین پنل) + ۳۰ آی‌پی سریع لبه‌ی کلودفلر — همه با دست‌دادن واقعی TLS تست شدن و پنل موقع اعمال، هرکدوم رو دوباره زنده چک می‌کنه
 - **افزودن گروهی آی‌پی:** چند صد آی‌پی رو یک‌جا بنویس یا از کلیپ‌بورد بچسبون یا فایل بده؛ شمارنده‌ی زنده، نمایش سریع‌ترین‌ها حین تست و لیست آی‌پی‌های ردشده با دلیل
-- لینک‌های کانال تلگرامِ خود پاسارگارد هم داخل پنل به **کانال شما** تبدیل میشه
+- لینک‌های شبکه‌های اجتماعی از پنل حذف شده‌اند.
 - هر دو گزینه فقط برای مالک، درست بالای «تغییر رمز» و زیر «تنظیمات»، بدون پرش و کاملاً هم‌شکل خود پنل — و دکمه‌ی شناور **آی‌پی‌ها** پایین صفحه (کنار دکمه‌ی رنگ‌بندی) روی گوشی و کامپیوتر
 - عوض کردن زبان روان و بدون هنگ
 - صفحه‌ی **«پنل شما در حال آماده شدنه»** روی خود دامنه، با درصد پیشرفت، مراحل و ورود خودکار
@@ -219,7 +216,7 @@
 
 <br>
 
-- طراحی **Sukot Orbit**: کره‌ی نقطه‌ای سه‌بعدی، دکمه‌ی پرتاب و افکت سفر با سرعت نور
+- طراحی **MMD Orbit**: کره‌ی نقطه‌ای سه‌بعدی، دکمه‌ی پرتاب و افکت سفر با سرعت نور
 - **تشخیص خودکار** گوشی و کامپیوتر، با چیدمان جدا برای هر کدوم
 - حجم باقی‌مانده و شمارش معکوس زنده‌ی انقضا
 - **اتصال با یک لمس** به اپ‌ها و لینک دانلود برای اندروید، آیفون و کامپیوتر
@@ -228,7 +225,7 @@
 
 </details>
 
-<img src="sukot-line.svg" width="100%" alt="">
+<img src="MMD-line.svg" width="100%" alt="">
 
 <a name="configs"></a>
 
@@ -236,26 +233,26 @@
 
 | نام | پروتکل | انتقال | اثرانگشت | گروه |
 | :-- | :-- | :-- | :-- | :-- |
-| **Pro** | VLESS | WebSocket | Chrome | Sukot Royal |
-| **Flash** | VLESS | WebSocket | Firefox | Sukot Prime |
-| **Fire** | Trojan | WebSocket | Safari | Sukot Prime |
-| **Diamond** | VMess | WebSocket | Edge | Sukot Prime |
-| **Night** | VLESS | HTTPUpgrade | iOS | Sukot Prime |
-| **Pro Shield** | VLESS | WebSocket + فرگمنت | Chrome | Sukot Royal |
-| **Shield** | VLESS | WebSocket + فرگمنت | Chrome | Sukot Prime |
-| **Shield Night** | VLESS | HTTPUpgrade + فرگمنت | Chrome | Sukot Prime |
+| **Pro** | VLESS | WebSocket | Chrome | MMD Royal |
+| **Flash** | VLESS | WebSocket | Firefox | MMD Prime |
+| **Fire** | Trojan | WebSocket | Safari | MMD Prime |
+| **Diamond** | VMess | WebSocket | Edge | MMD Prime |
+| **Night** | VLESS | HTTPUpgrade | iOS | MMD Prime |
+| **Pro Shield** | VLESS | WebSocket + فرگمنت | Chrome | MMD Royal |
+| **Shield** | VLESS | WebSocket + فرگمنت | Chrome | MMD Prime |
+| **Shield Night** | VLESS | HTTPUpgrade + فرگمنت | Chrome | MMD Prime |
 
-> همه روی پورت 443 با TLS، مسیر تصادفی برای هر نصب و early data برای یک رفت‌وبرگشت کمتر. گروه **Sukot Phantom** همون کانفیگ‌ها با آی‌پی تمیزه و وقتی لیست آی‌پی ذخیره بشه، خودش ساخته میشه.
+> همه روی پورت 443 با TLS، مسیر تصادفی برای هر نصب و early data برای یک رفت‌وبرگشت کمتر. گروه **MMD Phantom** همون کانفیگ‌ها با آی‌پی تمیزه و وقتی لیست آی‌پی ذخیره بشه، خودش ساخته میشه.
 
 **اپ‌های سازگار:** v2rayNG · v2rayN · Hiddify · V2Box · Streisand · NekoBox · Happ · Clash Meta · sing-box
 
-<img src="sukot-line.svg" width="100%" alt="">
+<img src="MMD-line.svg" width="100%" alt="">
 
 <a name="guard"></a>
 
 ## ربات‌های نگهبان
 
-<img src="sukot-guard.svg" width="100%" alt="ربات‌های نگهبان">
+<img src="MMD-guard.svg" width="100%" alt="ربات‌های نگهبان">
 
 | ربات | کاری که می‌کنه |
 | :-- | :-- |
@@ -270,7 +267,7 @@
 
 > اگه یک بخش با ۴ بار تعمیر در ۱۵ دقیقه درست نشد، کل سرویس تمیز ری‌استارت میشه. وضعیت زنده‌ی همه‌ی ربات‌ها روی `/jx-status`.
 
-<img src="sukot-line.svg" width="100%" alt="">
+<img src="MMD-line.svg" width="100%" alt="">
 
 <a name="install"></a>
 
@@ -297,7 +294,7 @@
 
 > **مهم:** بعد از اولین ورود، از منوی پنل گزینه‌ی **تغییر رمز** رو بزن و رمز قوی بذار.
 
-<img src="sukot-line.svg" width="100%" alt="">
+<img src="MMD-line.svg" width="100%" alt="">
 
 <a name="more"></a>
 
@@ -347,7 +344,7 @@
 | متغیر | پیش‌فرض | توضیح |
 | :-- | :-- | :-- |
 | `PUBLIC_DOMAIN` | دامنه‌ی Railway | اگه دامنه‌ی شخصی داری |
-| `CONFIG_TITLE` | `سوکوت \| 𝐒𝐮𝐩𝐞𝐫 𝐒𝐮𝐤𝐨𝐭` | متنی که کنار اسم کانفیگ‌ها میاد |
+| `CONFIG_TITLE` | `MMD \| 𝐒𝐮𝐩𝐞𝐫 MMD` | متنی که کنار اسم کانفیگ‌ها میاد |
 | `DEMO_RESELLER` | `on` | برای نساختن نماینده‌ی نمونه بذار `off` |
 | `JINX_MODE` | `panel` | برای سرویس لوکیشن بذار `node` |
 | `JINX_CODE` | خالی | کد اتصال لوکیشن |
@@ -375,11 +372,10 @@
 | `jinx-home.html` · `jinx-wait.html` | صفحه‌ی آماده شدن و جایگزین خطای 502 |
 | `sub.html` | صفحه‌ی اشتراک کاربرها |
 | `healthcheck.sh` | بررسی سلامت سرویس |
-| `sukot-*.svg` · `sukot-showcase.webp` · `logo.svg` | تصاویر همین صفحه و لوگو |
 
 </details>
 
-<img src="sukot-line.svg" width="100%" alt="">
+<img src="MMD-line.svg" width="100%" alt="">
 
 <a name="faq"></a>
 
@@ -400,7 +396,7 @@
 <details>
 <summary><b>روی یک اپراتور کانفیگ جواب نمیده؟</b></summary>
 <br>
-کانفیگ‌های <b>Shield</b> رو امتحان کن. اگه هنوز جواب نداد، از بخش «آی‌پی‌ها» آی‌پی تمیز اضافه کن و گروه Sukot Phantom رو به کاربر بده.
+کانفیگ‌های <b>Shield</b> رو امتحان کن. اگه هنوز جواب نداد، از بخش «آی‌پی‌ها» آی‌پی تمیز اضافه کن و گروه MMD Phantom رو به کاربر بده.
 </details>
 
 <details>
@@ -417,29 +413,15 @@
 
 <br>
 
-<a name="channel"></a>
-
-<a href="https://t.me/SUKOT1344"><img src="sukot-channel.svg" width="100%" alt="کانال تلگرام Sukot"></a>
-
 <div align="center">
 
-آپدیت‌ها، سرورهای جدید و آموزش‌ها، همیشه اول توی کانال
-
-<a href="https://t.me/SUKOT1344"><img src="https://img.shields.io/badge/عضویت_در_کانال-SUKOT1344-2AABEE?style=for-the-badge&logo=telegram&logoColor=white&labelColor=070b16" alt="عضویت در کانال"></a>
-
-<br><br>
-
-اگه سوکوت به کارت اومد، با یک **Star** حمایتش کن.
+بر پایه‌ی پروژه‌ی متن‌باز PasarGuard. از تیم پاسارگارد ممنونیم.
 
 <br>
 
-بر پایه‌ی پروژه‌ی متن‌باز [PasarGuard](https://github.com/PasarGuard/panel). از تیم پاسارگارد ممنونیم.
+<img src="logo.svg" width="56" alt="MMD">
 
-<br>
-
-<img src="logo.svg" width="56" alt="Sukot">
-
-<sub>سوکوت | 𝐒𝐮𝐩𝐞𝐫 𝐒𝐮𝐤𝐨𝐭 &nbsp;·&nbsp; برای اینترنت آزاد</sub>
+<sub>MMD | 𝐒𝐮𝐩𝐞𝐫 MMD &nbsp;·&nbsp; برای اینترنت آزاد</sub>
 
 </div>
 
